@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>TDG STARTER CLUB</title>
+<style>
+  :root {
+    --bg: #F4F9FC;
+    --surface: #FFFFFF;
+    --surface-soft: #E9F7FD;
+    --text: #141C2E;
+    --text-sub: #5F6C80;
+    --blue: #089FD1;
+    --cyan: #0ABDF4;
+    --border: rgba(10, 189, 244, 0.16);
+    --shadow: 0 10px 30px rgba(8, 159, 209, 0.08);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0B141B;
+      --surface: #12202B;
+      --surface-soft: #162B3A;
+      --text: #F2F7FA;
+      --text-sub: #94AEBF;
+      --blue: #0ABDF4;
+      --cyan: #38D2FF;
+      --border: rgba(10, 189, 244, 0.18);
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.32);
+    }
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.45;
+  }
+  .wrap {
+    max-width: 540px;
+    margin: 0 auto;
+    padding: 20px 18px calc(36px + env(safe-area-inset-bottom));
+  }
+  .hero {
+    background: linear-gradient(160deg, #FFFFFF 0%, #E3F7FE 62%, #0ABDF4 140%);
+    color: #141C2E;
+    border-radius: 22px;
+    padding: 22px 20px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+  }
+  @media (prefers-color-scheme: dark) {
+    .hero {
+      background: linear-gradient(160deg, #12212E 0%, #143347 68%, #089FD1 135%);
+      color: #F4F7FC;
+    }
+  }
+  .hero-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: var(--blue);
+    margin-bottom: 10px;
+  }
+  .hero-title {
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin: 0 0 6px;
+  }
+  .hero-pledge {
+    font-size: 14px;
+    color: var(--text-sub);
+    margin: 0 0 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .edit-btn {
+    background: rgba(10, 189, 244, 0.14);
+    color: var(--blue);
+    border: none;
+    border-radius: 999px;
+    padding: 4px 10px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .progress-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 8px;
+  }
+  .progress-num {
+    font-family: 'Barlow Condensed', 'JetBrains Mono', sans-serif;
+    font-size: 32px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    color: var(--blue);
+  }
+  .progress-sub {
+    font-size: 13px;
+    color: var(--text-sub);
+  }
+  .bar-bg {
+    height: 8px;
+    border-radius: 999px;
+    background: rgba(20, 28, 46, 0.08);
+    overflow: hidden;
+  }
+  @media (prefers-color-scheme: dark) {
+    .bar-bg { background: rgba(255, 255, 255, 0.12); }
+  }
+  .bar-fill {
+    height: 100%;
+    width: 0%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--cyan), var(--blue));
+    transition: width 0.35s ease;
+  }
+
+  .section-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 24px 2px 12px;
+  }
+  .section-title {
+    font-size: 15px;
+    font-weight: 700;
+    margin: 0;
+  }
+  .section-hint {
+    font-size: 12px;
+    color: var(--text-sub);
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+  }
+  .stamp {
+    aspect-ratio: 1 / 1.08;
+    background: var(--surface);
+    border: 1.5px dashed var(--border);
+    border-radius: 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 4px;
+    cursor: pointer;
+    transition: transform 0.14s ease, border-color 0.2s ease, background 0.2s ease;
+    position: relative;
+    text-align: center;
+  }
+  .stamp:active { transform: scale(0.95); }
+  .stamp.done {
+    border-style: solid;
+    border-color: rgba(10, 189, 244, 0.45);
+    background: linear-gradient(180deg, var(--surface) 0%, var(--surface-soft) 100%);
+    box-shadow: 0 4px 14px rgba(10, 189, 244, 0.12);
+  }
+  .stamp-idx {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-sub);
+    margin-bottom: 4px;
+  }
+  .stamp-mark {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    background: var(--surface-soft);
+    color: var(--text-sub);
+    margin-bottom: 4px;
+  }
+  .stamp.done .stamp-mark {
+    background: var(--blue);
+    color: #FFFFFF;
+  }
+  .stamp-date {
+    font-size: 10px;
+    color: var(--text-sub);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+  }
+
+  .card-box {
+    background: var(--surface);
+    border-radius: 20px;
+    padding: 18px;
+    margin-top: 22px;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+  }
+  .preview-wrap {
+    width: 100%;
+    border-radius: 14px;
+    overflow: hidden;
+    background: #E9EFF9;
+    margin: 12px 0 14px;
+    border: 1px solid var(--border);
+  }
+  .preview-wrap canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .btn-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    border: none;
+    border-radius: 14px;
+    padding: 13px 14px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: none;
+    text-align: center;
+  }
+  .btn-primary {
+    background: var(--blue);
+    color: #FFFFFF;
+    grid-column: span 2;
+  }
+  .btn-soft {
+    background: var(--surface-soft);
+    color: var(--text);
+  }
+
+  /* Modal */
+  .modal-bg {
+    position: fixed; inset: 0;
+    background: rgba(10, 14, 24, 0.55);
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+    z-index: 50;
+  }
+  .modal-bg.open { display: flex; }
+  .modal {
+    width: 100%; max-width: 540px;
+    background: var(--surface);
+    border-radius: 22px 22px 0 0;
+    padding: 20px 18px calc(24px + env(safe-area-inset-bottom));
+    box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.2);
+  }
+  .modal h3 { margin: 0 0 14px; font-size: 17px; }
+  .field { margin-bottom: 12px; }
+  .field label { display: block; font-size: 12px; font-weight: 600; color: var(--text-sub); margin-bottom: 5px; }
+  .field input, .field select {
+    width: 100%;
+    padding: 11px 12px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--text);
+    font-size: 15px;
+    font-family: inherit;
+  }
+  .chip-row { display: flex; gap: 8px; }
+  .chip {
+    flex: 1; padding: 10px;
+    border-radius: 12px;
+    border: 1.5px solid var(--border);
+    background: var(--bg);
+    color: var(--text);
+    font-weight: 700; font-size: 13px;
+    cursor: pointer; text-align: center;
+  }
+  .chip.active {
+    border-color: var(--blue);
+    background: rgba(10, 189, 244, 0.14);
+    color: var(--blue);
+  }
+  .modal-actions { display: flex; gap: 8px; margin-top: 16px; }
+  .modal-actions .btn { flex: 1; }
+  .btn-danger { background: rgba(220, 38, 38, 0.1); color: #DC2626; }
+  input[type="file"] { display: none; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <div class="hero-top">
+      <span>TDG STARTER CLUB</span>
+    </div>
+    <h1 class="hero-title" id="heroName">루키의 첫 4주</h1>
+    <div class="hero-pledge">
+      <span id="heroRoutine">약속 루틴을 정해 보세요</span>
+      <button class="edit-btn" id="openProfileBtn">내 약속 수정</button>
+    </div>
+    <div class="progress-row">
+      <div class="progress-num"><span id="doneCount">0</span> / 12</div>
+      <div class="progress-sub" id="goalText">목표: 아프지 않고 12회 완주</div>
+    </div>
+    <div class="bar-bg"><div class="bar-fill" id="barFill"></div></div>
+  </div>
+
+  <div class="section-head">
+    <h2 class="section-title">출석 도장판</h2>
+    <span class="section-hint">칸을 눌러 오늘 운동 기록</span>
+  </div>
+  <div class="grid" id="stampGrid"></div>
+
+  <div class="card-box">
+    <div class="section-head" style="margin:0 0 4px;">
+      <h2 class="section-title">오늘의 인증 카드 (인스타 · 루키방 자랑용)</h2>
+      <span class="section-hint" id="cardDayLabel">WOD 01</span>
+    </div>
+    <div class="preview-wrap">
+      <canvas id="shareCanvas" width="1080" height="1350"></canvas>
+    </div>
+    <div class="btn-row">
+      <label class="btn btn-soft" for="photoInput">📷 내 사진 배경 얹기</label>
+      <input type="file" id="photoInput" accept="image/*">
+      <button class="btn btn-soft" id="clearPhotoBtn">기본 블루 배경</button>
+      <a class="btn btn-primary" id="downloadBtn" download="tdg_rookie_card.png" href="#">인증 카드 저장 · 공유하기</a>
+    </div>
+  </div>
+</div>
+
+<!-- Stamp Modal -->
+<div class="modal-bg" id="stampModal">
+  <div class="modal">
+    <h3 id="modalTitle">DAY 01 기록</h3>
+    <div class="field">
+      <label>오늘 수업</label>
+      <div class="chip-row">
+        <button type="button" class="chip active" data-type="CrossFit">CrossFit (월수금)</button>
+        <button type="button" class="chip" data-type="HYROX Prep">HYROX Prep (화목)</button>
+      </div>
+    </div>
+    <div class="field">
+      <label>날짜</label>
+      <input type="date" id="stampDateInput">
+    </div>
+    <div class="field">
+      <label>오늘의 한 줄 (인증 카드에 들어가요)</label>
+      <input type="text" id="stampNoteInput" maxlength="28" placeholder="예: 로잉 1000m 끝까지 버텼다!">
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-danger" id="deleteStampBtn" style="display:none;">취소</button>
+      <button class="btn btn-soft" id="closeStampBtn">닫기</button>
+      <button class="btn btn-primary" id="saveStampBtn" style="grid-column:auto;">도장 찍기</button>
+    </div>
+  </div>
+</div>
+
+<!-- Profile Modal -->
+<div class="modal-bg" id="profileModal">
+  <div class="modal">
+    <h3>나의 4주 약속 설정</h3>
+    <div class="field">
+      <label>이름 또는 닉네임</label>
+      <input type="text" id="profName" maxlength="14" placeholder="예: 김루키">
+    </div>
+    <div class="field">
+      <label>내가 지킬 요일 · 시간</label>
+      <input type="text" id="profRoutine" maxlength="24" placeholder="예: 월·수·금 저녁 8시">
+    </div>
+    <div class="field">
+      <label>4주 뒤 내 몸의 변화 목표</label>
+      <input type="text" id="profGoal" maxlength="26" placeholder="예: 아침에 개운하게 일어나기">
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-soft" id="closeProfBtn">닫기</button>
+      <button class="btn btn-primary" id="saveProfBtn" style="grid-column:auto;">저장</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const TOTAL = 12;
+let activeIdx = 1;
+let selectedType = "CrossFit";
+let bgImage = null;
+
+const logoImg = new Image();
+logoImg.onload = () => renderAll();
+logoImg.src = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAVgAAAEiCAYAAAC81crnAAAXx0lEQVR4nO3d+4vd9Z3H8aeTmYxDGBPHIKmXhhBqRUI2XopovCGitRLS2q6ItN0tpbvLbn/Z3f9kf+kPpdAtEsRqXRFttCF4S4egxmwIbqoNIVW7IaTROAzTySQn+8P7+91zzNzOzDnf8/leng84zO3MOe9kznmdz/lcr7h06RIrsA04upJfUGVsyz6u9O+7DRgCWqv43bJb7vG+Pft4ZAC1qIKuWCZg7wBuBq4D1mXfawEXgLns8xHiCZZfVG6tjstFYA2wlvjbrSH+rueAk8ALS9zObmArsDH73VngfMftkt3eMNV9XOQvHPlj/mLHz0aAsew6M8Ap4Diwf8A1qsSGl/jZduBR4EHgFmA98SBrEU/C88QDLg/YpW5L5dL5d+wMiuHsZ6eBd4gX1acX+P0ngV3ATuDG7HeniKBpdVxviAjvNXw5nKoirzsP2M4Xj1FgnPj/+4II10ngGuDXA69UpbRUKN4LfB+4qeN7o8WWoxIYBbZkl1ni7W/nW+A7gIeBpy77vfHs0kQbgNuJLoX1xIvN3pQFqRwWe+v2LaL1etMiP1czPAZ847Lv3ZN9X/ONAt8m3vVtX/qqaoKFWrC7ibd/Pok0QTwWPif6ZLcB3wGuTVhT2Y0DjxOt2PXAW9n37yK6XPIulM6uhzm+3LUC0fWwNvv8PHCwuJJVlM5Brl3Eq+5OovUq5d4m+mVvoj3bQEv7lAjFU9nXG4iA7XzXmI9lzNHu482tza4/QoT1SeB97N+tlDxgnyTe1jxIjAxLKpezwD7gNeAXiWtRl4aB24iBi13AprTlSFrEBPBE9vkX2JKthGEiVP8Gw1Wqgu8RrdnTwBuJa9EyhoGrgBtSFyKpK0PETIUp4rn7cfb9CWKArXPRz3ligNIgTmQ4u4ylLkRS1zYBPyEGpT8hBseupj2INppdZolBtruB32PQDly+cmcmdSGSVmQD8EiX191JrDC7ABwoqiDNl6+jPpe6EEmFuZGYm3tf6kKaZph4GzGVuhBJhdpCrNCcBt4EDietpiGGaW/6Iane7iEWLlxHLIGeJt7FjtPuv803uJkG/gx8RP22oRyYPGAvX6YnqZ7uBL4OnCC6BoeI/txxIg9Gsut9DvyBaO2CIbsqbjEoNc8G4NZlrrOJ2At6ExHEBuwq5JshV3VDZEnFupPYV+FjYpmuViAP2JHlriipsb5NzLedxbm0K5J3EdiClbSYIWLz/THgK8AzacupjjxgHeSStJQJYvXY14gpX68Ch5JWVAH5LAJJ6sYDxEbiMxiwy3IWgaSVupXY4+BD4JXEtZSaAStpNR4lTlmACNsW0Ue7llik8G6iukrFgJW0Wk8QfbMfEwE7TqwEO0usFDtCwzeXMWAlrVbnKQudpojzw8YxYCWpr8aJnbtaxHLbF9OWk47zXyUV5QHiINXtietIxhaspCI9QXQZjBHHmDeKASupSJuAfyG2SNwK7ElbzmAZsJKKtgH4EbCR2Hf250mrGSADVtKg7CI295+iIfsZGLCSBulxYn/ZszRg+0MDVtKg7SJWe11LBO0YMbWrRawKq03wGrCSBm0j0Sd7JxG0Y9llGjhGDIYdIFaCVZoBKymFdcRy2svdRRwzPkMNAtaFBpLK5iFigcKdqQvplQErqYx2Ad9MXUSv7CKQVEYbgB8TfbNvUtF9Zw1YSWV1I/BTYjXYCBXcNMaAlVRm64C/A84TA1+VmsJlwEqqgieBL4hVYJOJa+maASupCsaJVWB/zb6uRMgasJKqYgvwQ+JU2+uA59OWszwDVlKV5ANfW4hW7S+TVrMMA1ZSFT0GXAA+AfYlrmVRBqykqtpN7F1wCjiauJYFGbCSquxJYvrWJkrYkjVgJVXZZmLF12ZiF66PgP1JK+pgwEqquhuJ7Q+3Am8Ba4G9SSvKGLCS6uI+YBQ4Q0kC1t20JNXJ14kNvUvBgJVUJ2PAxdRF5AxYSXUyQ3s5bXIGrKQ6mQJmUxeRywO2NE1qSerBENFNUAq2YCXVyfXEQNfu1IVAe5pWK2kVktQ/DxL9sOuAPSkLGSbC1YCVVBfXAz8hdtzaCPxHqkJswUqqq4eAa4iZBT9PUcAQEbKl6RSWpD66ldjaMMkR4MPE0rL1Ke5ckgZgN/C/xMm0Lw3yjoeJjRHGB3mnkjRgP6Y9w+APDChoh4lUHx3EnUlSIiPALmLHrTeJd+1PF32n+SyCuaLvSJJK4BYiXM8DJ4ntDQszRIywnS7yTiSpRK4HtjGAXbeGiL0T/4BTtSQ1x9UMIPOGgQO003wnJdpLUZIKch44W/Sd5AsNJoldaN4njl9YT3QKXySWnHX20Q4Ba/A0BNVfi/Zc8RHae3fkXWufETs3TRB9e9sT1KjVmSL+hoXKQ/JIdgG4E7iSCNGLxNnjnU3pocs+SnWVB+wI8VwZot3AmCZaQIeJd37bifmWj6QoVCs2xwBmTy3UCj1Y9J1KNXMguwwBG4hGisptE/A14u9WGN/mS/1zgAjYcaLLQOWVL6EdAT4E3ijiTgxYqX8OE+G6lnjy3r7I9VpE/98YdrWl9D1gMzEGtZmYTdXXd/AGrNRfbxHjFqeJJ+61RF/fDDEgdp7ov50mgvh64P7sowbvG8DNfPnvdGTJ31gBA1bqv8nssp3Y9HmYCF2I1mtnK+ku4I/APxD9ghq8ceBh4kXxeD9v2ICVitNNS2iSGNH+CrFJtNKYIBYf9DUT7f+R0nsXeB14OXEdTXeemB/bN7ZgpXLYQ7xVPUsMjm0k+mxniJHuLelKa4wpom+8bwxYqTwOAKeIFu2VxJM9P7xvG7Hdnv20xZmhz/sTGLBSeRzNLgv5JrGy8gdE4Kr/1hNnePWNAStVw15i3uxVwFOJa6mr7cAJoi92sh83aMBK1fEC0coaJ7oL1F/3ZB83EgsPPqDHObEGrFQtvyRaWJ8TK5E8Ebq/7iH6uyeB/URGHlrtjRmwUvXsIY47+RPw97gKrN82AI8S7xTOYMBKjXMAOEfMNvj3xLXU1T30uAmMCw2k6jpKvI3dl7qQGru6l1+2BStV2yvEZiVriRaXjab+Gunllw1YqfoOEpvJHCWOfBoiFilcIOZ13k30J2rlZnv5ZQNWqr78RIX7iU1L8v1mW8Rb3D/hRjKrZcBKAhYfkJkm9jvdPcBa6qKnpbMGrFR/rxAT5zfheWEr1VOftgErNcMBoh92BnggbSmV0tPJswas1AxHiLe7nxC79n+H6K/V0gxYSV3Jd+v6lFhq+8+41HY5DnJJWpF8MOx64MmUhZTcLHFO16oZsFIzvUEMfG3Bga/FvE6PhyAasFJz/YqYWTBF7CCVbzZ9gfYR4y1iJH04+7hm8GX2zUXi39N5GSb6WfMsnCFOlfiA2FHrWC93eMWlS5d6+X1J1baDCNfNxCyDISJg57KPecDml7oELLT/baO0p2PNAp8R/dQn6GEnLTBgJakwbgwhSQWxDxZ2AluJEdVx2v8n+duk/G1E/tao6i9K+dujuY7vjdDuZ4NYWnma6OB/bXClSfXS9IC9H3gEuJfoh9qwwHXm6HHLspLqXGN9+YvGHPAR8CZxgukLgypKqpOmB+wtwMPA7Utcp47hCku3xEeI/5sJ2i3Zng5/k5qo6m93e7WVpcO16TYRmzlvTF2IVEVNDtjbiC3ctLQbiaOiJa1QkwN2BNdhd+NK7EqSVqXJAZtPOtbS8snmklaoyQGbH6uhpU0TSyYlrVCTA/Y8sQZbS5uixy3bpKZqcsAexRZsN2aJbgJJK9TkgJWkQhmwWk6+i5KkFWr6E6fp//5uVHl7OimppgeM4dGdpj9OpFVp+hOn6f/+bvh/JK2STx5JKogBK0kFaXrAugRUUmGaHrCSVBgDVpIKYsBKUkEMWEkqiAErSQUxYCWpIAasJBXEgJWkghiwklQQA1aSCuJxzGqqB4GrgVGioXEBmOPLy6fz54fbWjbLxexjfqLyEPFYWEO7UToNnAYml7ohA1ZNcy+wHdgGbAbGiSfODHH+2OUB2/mkUjO0iJC9kF2GgLXACO3MPAccB24Afr3YDRmwapI7gLuAR4AHMDjVmxngWuAvwP6FruADTE2yBbib6B7wsa9ejQFPAQ8vdgVbsGqSrwBfT12EaudJ4CzwGnC48wcGrJpkHbAxdRGqnc3AvwI3A+8BHxFha8CqUTyCXEXZBPyI6H56neibfdqAVZPMAFPAROpCVFubgV3AZ8AxX83VJHnASkWaIKZvXWXAqklmiAni0iBcNGDVJBeIxQRSkc4CnwBT9sGqSVp4krCKdRx4m5hNcMiAVZMM48wZFeMD4E1iHuwJnKalBhoi1pNL/XQM+DmwDzja+QP7YNUkbtyiIhwmWq9HL/+BDzY1yUXsg1X/nQEOLfQDA1aSejO22A8MWEnqzdXEPsPzGLCS1JsJYu+BeQxYSerNBIvsb2HASlJvhokjZeYxYCWpNxeAvy70AwNWknozk13mMWAlqTdz2WUeA1aSerMmu8xjwEpSQQxYSSqIAStJBTFgJakgBqwkFcSAlaSCGLCSVBADVpIKYsBKUkEMWEkqiAErSQUxYNUkniqrgfLBpibxVFkNlAGrJmmxyLZyUhEMWDVJC1uwGiADVpIKYsCqSYaBkdRFqDkMWDXJKHBl6iLUHAasmmQMuCp1EWoOA1ZNMgasT12EmsOAVZMMEf2wUj8tmqMGrJpkBjiXugjVzqJT/wxYNclp4KPURah2LmaXeQxYNckJ4PfAe6kLUa1cYJFWrP1RapIDwDhwHjgDPJK2HNWdAaum2Ut0FZwAjgNPARtSFqT6MmDVRIeyy3Hird1P05ajihtmke5WA1ZNdhC4BrgZeChxLaqudcQqwXkMWDXdK0TAjgN3Jq5F1bSBWMQyjwErwevEHNkjwFeJ5bRDxN6x08Qo8VB2WdPxedlcXuMwUfss0RUyRLS0rgNuTFRjHY2xSJYasFK7T3YnMEFsCLOGCNjztOc4dh45U7WAzY0CNwB3A7sHXWBN5S9g8xiwUtuB1AUM0FPEvgwPJK6jDk4BUwv9oIyvwpKKtwcXXPTLEWLq3zy2YKXmOpW6gIqbJeZVvwPsW+gKBqzUXJ5PtnrvA28RU/2OLnYlA1ZqrutSF1BRrwIvEuF6aKkrGrBSM/2QmEmglTkO7Ad+1s2VDVipWR4EbiM2urkrcS1VdJII2a4YsFJzfB+4j1gWvCVxLVU1Q8yN7ooBKzXDd4BHge+yyLp5dWU9cHW3V3YerFR/O4iW624M115dm126YsBK9fcgsIvY9Um9uZYV7B9swEr1tQP4N+AJYGvaUmpjA9FFsKObK9sHK9XTTuAxDNcirKPL7DRgpfq5g+hv/Sdin1v11wW6nElgF4FUPw8SLVfDtf9miAMzj3RzZVuwUn3sIML1e8DmtKXU1hFisUFXDFipHr5F7O36GHBL2lJq633i9IuPuv0FA1aqvt0dl4nEtdTRGWIz9oPAf7PI1oQLMWClarsNeJhYBjuSuJY6OkbsnPUOsQfB4ZX8sgGr5TgQWm4PEQNahmsx9gEvEK3XFfPJo+Xkh+epfP6RGNDamLqQmpojWq2rClfwiaPljeL69bK5lxjQ2g3cnraUWhuhx1MfDFgtZxgDtkx2A98EnmQFa+K1aj3t32DAajnnicPdlN79RJ/rD3DjlkFZ38sv2wer5XwOnEtdhLiD9jxXw3UwWsSy2FWzBavlTBEhq8HYSazCWkcMsvwVWAvcTGw56EkEg/N74ONebsCA1XLOsczJmeqbvwW+AdwKXEO0nqaJ5+kW4Pp0pTXKHDDJCldtLcSA1XLsfx2MXcRBhI8BmxLX0mTvE+F6hFhk8EYvN2bAajkTwDbgaOpCam4nMUPAOa3pvAm8RCyLnezHDTrIpeVsIwZYVJyfEMtdDde0jhDB2pdwBVuwWt5dxCDXBmJFS98efDWXD0itJ+YRz2aXFjFweI5o4Gwlthi8NU2Z6jBFtF77xoBVNx4lRrF/C9wA/DptOaW2g5hO9RCxyirvT50lBqxaxKbN08RKoa/iPgJlMdbvGzRg1a0twI+IXfLPEzsMab6dwHeBey77vkuOy2898ffrWyvWgNVKjAGPA58Bp+hhE4ya+j4xE+DycFU1DNHnVqwBq5VaR4x2nyUeP/mr/Q7aK4yGiLfCeZ9ji+oNqOabfAxll7z1mT9npoF3s893EIOBjxF9r6qeM8Bp+jwt0YDVamwmNhvZBNyXfW89EbB5ILWIroQ5vhxWVdFZ8wixmmoIWJN9f5rom75A/Nu3ZV+reuaIKVoniIGuvjFgtVo3Z5ez2dfjLDxY0wIuZp+vWeDnZdVZ82IvDFPEk3Oxf7vK7wNixdYh4ENWeGLBcgxY9Wq5M6DyFm3VdFOzx2JX2z7gWWIsoatjuFfKgJXUREeBZ4BfFHknVWxZSFIvThNLYgsNV7AFK6lZjgEvs4Kjt3thwEpqghbwO2A/Mb1u/yDu1ICV1ATPEEu9nx7kndoHK6nu3iFarwMNVzBgJdXfGWIRwcAZsJLqbpT2yryBMmAl1d16Ei0KMWAl1d0oy684LIQBK6nuTqe6YwNWUp19CrxHopB1HqykunqfOHb7IPBaigIMWEl19CIx9/V/GNCqrYUYsJLq5lli5dYLqQuxD1ZSnewnNnNJHq5gwEqqj7eJbQh/lbqQnF0EkurgOWAvJTvp2ICVVGWzxMbZLwOvJK5lHgNWUpU9QwxqvZG6kIXYByupqt4kpmOVMlzBgJVUTe8R4VqK2QKLsYtAUtX8lliZlWwBQbcMWElVMQPsIQL2+cS1dMWAlVQVz9KejlUJ9sFKqoKXiWCtTLiCASup/F6mvb9ApdhFIKmsZolQ3UsFwxUMWEnl9TQRrPtSF7JadhFIKqNXiY1bKhuuYMBKKp8jRLC+mLqQXtlFICmVGeACcCUwApwlwvV1YDJdWf1jwEpK4TngEPAFMAaMA+eBk8BHlGzbwdUyYCUN2m+IFVml3kegH+yDlTRIk8S0q9qHKxiwkgZnkmi91uLtfzfsIpA0CK8SJw78nhjIagQDVlLR9hDLXfekLmTQDFhJRXoO+E9i/9bGsQ9WUlE+IFqujQxXMGAlFeMkEa6/TFxHUnYRSOrFJPBx9vk40Wj7C/AhNVmN1QsDVtJqPUfsF3AcaAHrgVFiCexZYqVWoxmwklbjfWK3q6dTF1Jm9sFKWqmTRLj+KnUhZWcLVtJK5DMD3khdSBUYsJK6tZ84Mvsg8FbiWiqh6QFrF4nUneeA56no2VipND1gWqkLkCrgbQzXVWl6wF5MXYBUcp8SA1qG6yo0vYvgQuoCpEROA59nn08A64g8GMm+N0UMaO3HAa1Va3rANr0Fr+Y5Tpx59SFwjngOTBCrsIaBNcQ7uyngEyJkG7N/a781PWBHlr+KVBvHgWeJgL18A5bbaDc4WrgKqy+aHLDbgbWpi5AGZAr4L2Ka1UJTrAzUAjT5LfIw0e8kNcFLRF+q81cHqMkt2BEMWNXPSWLwdh3RgPocOEwc2fJSsqoaqskBK9XJMaJf9RgwTexqNUT0p57CcE2iyQE7C3yWugipDz4nFgK8jHuwlkqT+2APA3+kvVmwVFWvAL/DcC2dJgcsRMi+iCGr6tpHzAxwMUAJNbmLAKLPaojYff0B4L6k1Si1fPXSWaLvcpR4jlwgupRawBjwVeCmLm7vPWLQCeAq2gNPed/obHbb+Z4YnQ2eFjBHe7VhvspqbXa9aeBPwDu46XVpNT1gAfYSywY/Ac4Aj6ctR4kcIx4LR4k+zRbtUMvDsEUE3I3ALuJFeTG/yW7vVPb1lUTI5i4S4XmB9p4Yay77eYsvh+8I7efsDPF4teVaYgZsOJRdprOvDdlmOU1sZrKX7peFzgC3ANcu8LNJYtBpT1+qU2U1vQ/2cnuIJ5mDBc3yEtGXuZI19z8j+j4vd4aYc2q4yhbsAiaBq4m3grcnrkXFmiVeUF8FDqzi9/cBW4F7sq8/JQZNV3NbqiEDdr6jRMv+HPFE2Zh9PUO7Hy7vF8v76IZw8+6y6NywZKFBomHaR0v/mTgd9flV3tfT2e0dzG7zBDEzZf8qb081c8WlS5dS11Bm22kvp+18snYOPOQXlUuL+YNE+XZ8Q8Tf890+3t824sVZ+n//B4krGqW5JDkeAAAAAElFTkSuQmCC";
+
+function getProfile() {
+  return {
+    name: localStorage.getItem("tdg_rookie_name") || "루키 챌린저",
+    routine: localStorage.getItem("tdg_rookie_routine") || "월·수·금 저녁 8시 출석",
+    goal: localStorage.getItem("tdg_rookie_goal") || "아프지 않고 12회 완주하기"
+  };
+}
+function getStamp(i) {
+  const raw = localStorage.getItem("tdg_stamp_" + i);
+  if (!raw) return null;
+  try { return JSON.parse(raw); } catch { return null; }
+}
+function todayStr() {
+  const d = new Date();
+  const m = String(d.getMonth() + 1).padStart(2, "0");
+  const day = String(d.getDate()).padStart(2, "0");
+  return `${d.getFullYear()}-${m}-${day}`;
+}
+
+function renderAll() {
+  const prof = getProfile();
+  document.getElementById("heroName").textContent = `${prof.name}님의 첫 4주`;
+  document.getElementById("heroRoutine").textContent = `약속: ${prof.routine}`;
+  document.getElementById("goalText").textContent = `목표: ${prof.goal}`;
+
+  const grid = document.getElementById("stampGrid");
+  grid.innerHTML = "";
+  let count = 0;
+  let latestIdx = 1;
+  for (let i = 1; i <= TOTAL; i++) {
+    const data = getStamp(i);
+    if (data) { count++; latestIdx = i; }
+    const cell = document.createElement("div");
+    cell.className = "stamp" + (data ? " done" : "");
+    cell.innerHTML = `
+      <div class="stamp-idx">${String(i).padStart(2, "0")}</div>
+      <div class="stamp-mark">${data ? "✓" : "·"}</div>
+      <div class="stamp-date">${data ? data.date.slice(5).replace("-", ".") : "대기"}</div>
+    `;
+    cell.onclick = () => openStampModal(i);
+    grid.appendChild(cell);
+  }
+  document.getElementById("doneCount").textContent = count;
+  document.getElementById("barFill").style.width = `${(count / TOTAL) * 100}%`;
+  drawShareCard(count > 0 ? latestIdx : 1, count);
+}
+
+function openStampModal(i) {
+  activeIdx = i;
+  const data = getStamp(i);
+  document.getElementById("modalTitle").textContent = `WOD ${String(i).padStart(2, "0")} 기록`;
+  document.getElementById("stampDateInput").value = data ? data.date : todayStr();
+  document.getElementById("stampNoteInput").value = data ? data.note : "";
+  selectedType = data ? data.type : "CrossFit";
+  document.querySelectorAll(".chip[data-type]").forEach(c => {
+    c.classList.toggle("active", c.dataset.type === selectedType);
+  });
+  document.getElementById("deleteStampBtn").style.display = data ? "inline-flex" : "none";
+  document.getElementById("stampModal").classList.add("open");
+}
+
+document.querySelectorAll(".chip[data-type]").forEach(c => {
+  c.onclick = () => {
+    selectedType = c.dataset.type;
+    document.querySelectorAll(".chip[data-type]").forEach(x => x.classList.toggle("active", x === c));
+  };
+});
+document.getElementById("closeStampBtn").onclick = () => document.getElementById("stampModal").classList.remove("open");
+document.getElementById("saveStampBtn").onclick = () => {
+  const payload = {
+    type: selectedType,
+    date: document.getElementById("stampDateInput").value || todayStr(),
+    note: document.getElementById("stampNoteInput").value.trim() || "오늘도 한 칸 채웠다!"
+  };
+  localStorage.setItem("tdg_stamp_" + activeIdx, JSON.stringify(payload));
+  document.getElementById("stampModal").classList.remove("open");
+  renderAll();
+};
+document.getElementById("deleteStampBtn").onclick = () => {
+  localStorage.removeItem("tdg_stamp_" + activeIdx);
+  document.getElementById("stampModal").classList.remove("open");
+  renderAll();
+};
+
+document.getElementById("openProfileBtn").onclick = () => {
+  const p = getProfile();
+  document.getElementById("profName").value = p.name;
+  document.getElementById("profRoutine").value = p.routine;
+  document.getElementById("profGoal").value = p.goal;
+  document.getElementById("profileModal").classList.add("open");
+};
+document.getElementById("closeProfBtn").onclick = () => document.getElementById("profileModal").classList.remove("open");
+document.getElementById("saveProfBtn").onclick = () => {
+  localStorage.setItem("tdg_rookie_name", document.getElementById("profName").value.trim() || "루키 챌린저");
+  localStorage.setItem("tdg_rookie_routine", document.getElementById("profRoutine").value.trim() || "월·수·금 저녁 8시 출석");
+  localStorage.setItem("tdg_rookie_goal", document.getElementById("profGoal").value.trim() || "아프지 않고 12회 완주하기");
+  document.getElementById("profileModal").classList.remove("open");
+  renderAll();
+};
+
+document.getElementById("photoInput").onchange = (e) => {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = (ev) => {
+    const img = new Image();
+    img.onload = () => { bgImage = img; renderAll(); };
+    img.src = ev.target.result;
+  };
+  reader.readAsDataURL(file);
+};
+document.getElementById("clearPhotoBtn").onclick = () => {
+  bgImage = null;
+  document.getElementById("photoInput").value = "";
+  renderAll();
+};
+
+function drawShareCard(dayIdx, totalDone) {
+  const canvas = document.getElementById("shareCanvas");
+  const ctx = canvas.getContext("2d");
+  const W = 1080, H = 1350;
+  const stamp = getStamp(dayIdx);
+  const prof = getProfile();
+
+  document.getElementById("cardDayLabel").textContent = `WOD ${String(dayIdx).padStart(2, "0")}`;
+
+  if (bgImage) {
+    const scale = Math.max(W / bgImage.width, H / bgImage.height);
+    const dw = bgImage.width * scale, dh = bgImage.height * scale;
+    ctx.drawImage(bgImage, (W - dw)/2, (H - dh)/2, dw, dh);
+    const grad = ctx.createLinearGradient(0, 0, 0, H);
+    grad.addColorStop(0, "rgba(15, 22, 38, 0.42)");
+    grad.addColorStop(0.45, "rgba(15, 22, 38, 0.15)");
+    grad.addColorStop(1, "rgba(10, 168, 224, 0.88)");
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, W, H);
+  } else {
+    ctx.fillStyle = "#FFFFFF";
+    ctx.fillRect(0, 0, W, H);
+    const grad = ctx.createLinearGradient(0, H * 0.48, 0, H);
+    grad.addColorStop(0, "rgba(10, 189, 244, 0)");
+    grad.addColorStop(1, "rgba(10, 189, 244, 0.92)");
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, H * 0.48, W, H * 0.52);
+  }
+
+  const primary = bgImage ? "#FFFFFF" : "#089FD1";
+  const ink = bgImage ? "#FFFFFF" : "#141C2E";
+  const sub = bgImage ? "rgba(255,255,255,0.84)" : "#5F6C80";
+
+  ctx.textAlign = "center";
+  ctx.fillStyle = primary;
+  ctx.font = "700 28px 'Barlow Condensed', sans-serif";
+  ctx.fillText("TDG  STARTER  CLUB", W/2, 140);
+
+  ctx.fillStyle = primary;
+  ctx.font = "800 132px 'Barlow Condensed', sans-serif";
+  ctx.fillText(`WOD ${String(totalDone || 1).padStart(2, "0")} / 12`, W/2, 560);
+
+  ctx.fillStyle = ink;
+  ctx.font = "700 34px 'Pretendard', sans-serif";
+  const workoutLabel = stamp ? `${stamp.type}  ·  ${stamp.date.replace(/-/g, ".")}` : `CrossFit  ·  ${todayStr().replace(/-/g, ".")}`;
+  ctx.fillText(workoutLabel, W/2, 645);
+
+  ctx.fillStyle = sub;
+  ctx.font = "500 30px 'Pretendard', sans-serif";
+  const noteText = stamp ? `"${stamp.note}"` : `"${prof.routine} 시작!"`;
+  ctx.fillText(noteText, W/2, 725);
+
+  // Mini 12-dot progress row
+  const dotGap = 44, startX = W/2 - ((TOTAL - 1) * dotGap) / 2;
+  for (let i = 1; i <= TOTAL; i++) {
+    ctx.beginPath();
+    ctx.arc(startX + (i - 1) * dotGap, 820, 9, 0, Math.PI * 2);
+    if (getStamp(i)) {
+      ctx.fillStyle = primary;
+      ctx.fill();
+    } else {
+      ctx.strokeStyle = bgImage ? "rgba(255,255,255,0.45)" : "rgba(20,28,46,0.2)";
+      ctx.lineWidth = 3;
+      ctx.stroke();
+    }
+  }
+
+  // Bottom: TDG logo mark + CrossFit & HYROX
+  if (logoImg.complete && logoImg.naturalWidth > 0) {
+    const lh = 48;
+    const lw = logoImg.naturalWidth * (lh / logoImg.naturalHeight);
+    ctx.drawImage(logoImg, (W - lw) / 2, H - 174, lw, lh);
+  }
+  ctx.fillStyle = "#FFFFFF";
+  ctx.font = "600 24px 'Barlow Condensed', 'Pretendard', sans-serif";
+  ctx.fillText("CrossFit & HYROX", W/2, H - 92);
+
+  const dl = document.getElementById("downloadBtn");
+  dl.href = canvas.toDataURL("image/png");
+  dl.download = `tdg_starter_wod${String(totalDone || 1).padStart(2, "0")}.png`;
+}
+
+renderAll();
+</script>
+</body>
+</html>
