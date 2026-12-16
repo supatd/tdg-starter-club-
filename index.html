@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <title>TDG STARTER CLUB</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
   :root {
     --bg: #F4F9FC;
@@ -34,7 +35,7 @@
     margin: 0; padding: 0;
     background: var(--bg);
     color: var(--text);
-    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-family: 'Pretendard', 'Pretendard Variable', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
     line-height: 1.45;
   }
   .wrap {
@@ -66,16 +67,30 @@
     font-weight: 700;
     letter-spacing: 0.14em;
     color: var(--blue);
-    margin-bottom: 10px;
+    margin-bottom: 12px;
+  }
+  .hero-top .hero-date {
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    opacity: 0.8;
   }
   .hero-title {
-    font-size: 22px;
-    font-weight: 800;
-    letter-spacing: -0.02em;
+    font-family: 'Barlow Condensed', 'Pretendard', sans-serif;
+    font-size: 34px;
+    font-weight: 700;
+    letter-spacing: 0.01em;
     margin: 0 0 6px;
+    line-height: 1.1;
+  }
+  .hero-sub {
+    font-size: 13px;
+    font-weight: 300;
+    color: var(--text-sub);
+    margin: 0 0 16px;
+    letter-spacing: 0.01em;
   }
   .hero-pledge {
-    font-size: 14px;
+    font-size: 13px;
     color: var(--text-sub);
     margin: 0 0 16px;
     display: flex;
@@ -92,11 +107,13 @@
     font-size: 12px;
     font-weight: 600;
     cursor: pointer;
+    font-family: inherit;
   }
   .progress-row {
     display: flex;
     align-items: baseline;
     justify-content: space-between;
+    gap: 10px;
     margin-bottom: 8px;
   }
   .progress-num {
@@ -107,8 +124,10 @@
     color: var(--blue);
   }
   .progress-sub {
-    font-size: 13px;
+    font-size: 12px;
+    font-weight: 300;
     color: var(--text-sub);
+    text-align: right;
   }
   .bar-bg {
     height: 8px;
@@ -138,9 +157,23 @@
     font-weight: 700;
     margin: 0;
   }
+  .section-sub {
+    font-size: 11px;
+    font-weight: 300;
+    color: var(--text-sub);
+    margin-top: 2px;
+  }
   .section-hint {
     font-size: 12px;
+    font-weight: 400;
     color: var(--text-sub);
+  }
+  .section-hint.day {
+    font-family: 'Barlow Condensed', 'Pretendard', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: var(--blue);
   }
 
   .grid {
@@ -241,6 +274,7 @@
     cursor: pointer;
     text-decoration: none;
     text-align: center;
+    font-family: inherit;
   }
   .btn-primary {
     background: var(--blue);
@@ -250,6 +284,20 @@
   .btn-soft {
     background: var(--surface-soft);
     color: var(--text);
+  }
+  .link-btn {
+    display: block;
+    width: 100%;
+    margin-top: 12px;
+    background: none;
+    border: none;
+    color: var(--text-sub);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 400;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
   }
 
   /* Modal */
@@ -264,6 +312,8 @@
   .modal-bg.open { display: flex; }
   .modal {
     width: 100%; max-width: 540px;
+    max-height: 90vh;
+    overflow-y: auto;
     background: var(--surface);
     border-radius: 22px 22px 0 0;
     padding: 20px 18px calc(24px + env(safe-area-inset-bottom));
@@ -272,7 +322,7 @@
   .modal h3 { margin: 0 0 14px; font-size: 17px; }
   .field { margin-bottom: 12px; }
   .field label { display: block; font-size: 12px; font-weight: 600; color: var(--text-sub); margin-bottom: 5px; }
-  .field input, .field select {
+  .field input, .field select, .field textarea {
     width: 100%;
     padding: 11px 12px;
     border-radius: 12px;
@@ -281,6 +331,20 @@
     color: var(--text);
     font-size: 15px;
     font-family: inherit;
+  }
+  .field textarea {
+    font-size: 14px;
+    font-weight: 300;
+    line-height: 1.6;
+    min-height: 96px;
+    resize: vertical;
+    letter-spacing: 0.01em;
+  }
+  .field-hint {
+    font-size: 11px;
+    font-weight: 300;
+    color: var(--text-sub);
+    margin-top: 5px;
   }
   .chip-row { display: flex; gap: 8px; }
   .chip {
@@ -291,6 +355,7 @@
     color: var(--text);
     font-weight: 700; font-size: 13px;
     cursor: pointer; text-align: center;
+    font-family: inherit;
   }
   .chip.active {
     border-color: var(--blue);
@@ -308,29 +373,34 @@
   <div class="hero">
     <div class="hero-top">
       <span>TDG STARTER CLUB</span>
+      <span class="hero-date" id="heroDate">2026.12.16</span>
     </div>
-    <h1 class="hero-title" id="heroName">루키의 첫 4주</h1>
+    <h1 class="hero-title">Foundation 12</h1>
+    <p class="hero-sub">첫 12 WOD · 기본 동작을 한 번씩 다루는 12번의 수업</p>
     <div class="hero-pledge">
-      <span id="heroRoutine">약속 루틴을 정해 보세요</span>
+      <span id="heroPerson">루키 · 월·수·금 저녁 8시</span>
       <button class="edit-btn" id="openProfileBtn">내 약속 수정</button>
     </div>
     <div class="progress-row">
       <div class="progress-num"><span id="doneCount">0</span> / 12</div>
-      <div class="progress-sub" id="goalText">목표: 아프지 않고 12회 완주</div>
+      <div class="progress-sub" id="goalText">목표: 아프지 않고 12 WOD 완주</div>
     </div>
     <div class="bar-bg"><div class="bar-fill" id="barFill"></div></div>
   </div>
 
   <div class="section-head">
-    <h2 class="section-title">출석 도장판</h2>
-    <span class="section-hint">칸을 눌러 오늘 운동 기록</span>
+    <h2 class="section-title">12 WOD 도장판</h2>
+    <span class="section-hint">칸을 눌러 오늘 WOD 기록</span>
   </div>
   <div class="grid" id="stampGrid"></div>
 
   <div class="card-box">
-    <div class="section-head" style="margin:0 0 4px;">
-      <h2 class="section-title">오늘의 인증 카드 (인스타 · 루키방 자랑용)</h2>
-      <span class="section-hint" id="cardDayLabel">WOD 01</span>
+    <div class="section-head" style="margin:0 0 4px;align-items:flex-start;">
+      <div>
+        <h2 class="section-title">오늘의 인증 카드</h2>
+        <div class="section-sub">인스타 · 루키방 공유용 4:5</div>
+      </div>
+      <span class="section-hint day" id="cardDayLabel">WOD 01 / 12</span>
     </div>
     <div class="preview-wrap">
       <canvas id="shareCanvas" width="1080" height="1350"></canvas>
@@ -341,13 +411,14 @@
       <button class="btn btn-soft" id="clearPhotoBtn">기본 블루 배경</button>
       <a class="btn btn-primary" id="downloadBtn" download="tdg_rookie_card.png" href="#">인증 카드 저장 · 공유하기</a>
     </div>
+    <button class="link-btn" id="editWodBtn">그날의 WOD 고치기</button>
   </div>
 </div>
 
 <!-- Stamp Modal -->
 <div class="modal-bg" id="stampModal">
   <div class="modal">
-    <h3 id="modalTitle">DAY 01 기록</h3>
+    <h3 id="modalTitle">WOD 01 기록</h3>
     <div class="field">
       <label>오늘 수업</label>
       <div class="chip-row">
@@ -358,6 +429,11 @@
     <div class="field">
       <label>날짜</label>
       <input type="date" id="stampDateInput">
+    </div>
+    <div class="field">
+      <label>그날의 WOD</label>
+      <textarea id="stampWodInput" rows="4" placeholder="예: 25:00 AMRAP / Row · Box Jump · Sit-up"></textarea>
+      <div class="field-hint" id="wodHint"></div>
     </div>
     <div class="field">
       <label>오늘의 한 줄 (인증 카드에 들어가요)</label>
@@ -374,7 +450,7 @@
 <!-- Profile Modal -->
 <div class="modal-bg" id="profileModal">
   <div class="modal">
-    <h3>나의 4주 약속 설정</h3>
+    <h3>나의 12 WOD 약속</h3>
     <div class="field">
       <label>이름 또는 닉네임</label>
       <input type="text" id="profName" maxlength="14" placeholder="예: 김루키">
@@ -384,8 +460,8 @@
       <input type="text" id="profRoutine" maxlength="24" placeholder="예: 월·수·금 저녁 8시">
     </div>
     <div class="field">
-      <label>4주 뒤 내 몸의 변화 목표</label>
-      <input type="text" id="profGoal" maxlength="26" placeholder="예: 아침에 개운하게 일어나기">
+      <label>12 WOD를 마친 뒤의 나</label>
+      <input type="text" id="profGoal" maxlength="26" placeholder="예: 계단 오를 때 덜 힘들기">
     </div>
     <div class="modal-actions">
       <button class="btn btn-soft" id="closeProfBtn">닫기</button>
@@ -396,9 +472,16 @@
 
 <script>
 const TOTAL = 12;
+const DEFAULT_WOD = "25:00 AMRAP\nRow 500m\nBox Jump 20″\nSit-up 15";
+const SANS = "'Pretendard', 'Pretendard Variable', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif";
+const COND = "'Barlow Condensed', 'Pretendard', -apple-system, sans-serif";
+
+let WOD_DATA = {};          // "YYYY-MM-DD" -> { text, type }
 let activeIdx = 1;
 let selectedType = "CrossFit";
 let bgImage = null;
+let cardDay = 1;
+let wodEdited = false;
 
 const logoImg = new Image();
 logoImg.onload = () => renderAll();
@@ -406,9 +489,9 @@ logoImg.src = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAVgAAAEiCAYAAAC81cr
 
 function getProfile() {
   return {
-    name: localStorage.getItem("tdg_rookie_name") || "루키 챌린저",
-    routine: localStorage.getItem("tdg_rookie_routine") || "월·수·금 저녁 8시 출석",
-    goal: localStorage.getItem("tdg_rookie_goal") || "아프지 않고 12회 완주하기"
+    name: localStorage.getItem("tdg_rookie_name") || "루키",
+    routine: localStorage.getItem("tdg_rookie_routine") || "월·수·금 저녁 8시",
+    goal: localStorage.getItem("tdg_rookie_goal") || "아프지 않고 12 WOD 완주"
   };
 }
 function getStamp(i) {
@@ -422,12 +505,54 @@ function todayStr() {
   const day = String(d.getDate()).padStart(2, "0");
   return `${d.getFullYear()}-${m}-${day}`;
 }
+function wodEntry(date) {
+  const e = WOD_DATA[date];
+  if (!e) return { text: "", type: "" };
+  return e;
+}
 
+/* ---------- wod.json ---------- */
+function toWodEntry(v) {
+  if (v == null) return { text: "", type: "" };
+  if (typeof v === "string") return { text: v, type: "" };
+  if (Array.isArray(v)) return { text: v.join("\n"), type: "" };
+  if (typeof v === "object") {
+    const parts = [];
+    if (v.title) parts.push(String(v.title));
+    if (v.text) parts.push(String(v.text));
+    if (v.movements) parts.push(Array.isArray(v.movements) ? v.movements.join("\n") : String(v.movements));
+    return { text: parts.join("\n"), type: v.type || "" };
+  }
+  return { text: "", type: "" };
+}
+function loadWodData() {
+  if (typeof fetch !== "function") return;
+  fetch("./wod.json", { cache: "no-store" })
+    .then(res => (res && res.ok ? res.json() : null))
+    .then(json => {
+      if (!json) return;
+      const map = {};
+      if (Array.isArray(json)) {
+        json.forEach(item => {
+          if (item && item.date) map[item.date] = toWodEntry(item);
+        });
+      } else if (typeof json === "object") {
+        Object.keys(json).forEach(k => {
+          if (/^\d{4}-\d{2}-\d{2}$/.test(k)) map[k] = toWodEntry(json[k]);
+        });
+      }
+      WOD_DATA = map;
+      renderAll();
+    })
+    .catch(() => { /* 오프라인/미니앱: 직접 입력으로 대체 */ });
+}
+
+/* ---------- render ---------- */
 function renderAll() {
   const prof = getProfile();
-  document.getElementById("heroName").textContent = `${prof.name}님의 첫 4주`;
-  document.getElementById("heroRoutine").textContent = `약속: ${prof.routine}`;
+  document.getElementById("heroPerson").textContent = `${prof.name} · ${prof.routine}`;
   document.getElementById("goalText").textContent = `목표: ${prof.goal}`;
+  document.getElementById("heroDate").textContent = todayStr().replace(/-/g, ".");
 
   const grid = document.getElementById("stampGrid");
   grid.innerHTML = "";
@@ -448,21 +573,38 @@ function renderAll() {
   }
   document.getElementById("doneCount").textContent = count;
   document.getElementById("barFill").style.width = `${(count / TOTAL) * 100}%`;
-  drawShareCard(count > 0 ? latestIdx : 1, count);
+
+  cardDay = count > 0 ? latestIdx : 1;
+  drawShareCard(cardDay, count);
 }
 
 function openStampModal(i) {
   activeIdx = i;
+  wodEdited = false;
   const data = getStamp(i);
+  const date = data && data.date ? data.date : todayStr();
   document.getElementById("modalTitle").textContent = `WOD ${String(i).padStart(2, "0")} 기록`;
-  document.getElementById("stampDateInput").value = data ? data.date : todayStr();
-  document.getElementById("stampNoteInput").value = data ? data.note : "";
-  selectedType = data ? data.type : "CrossFit";
+  document.getElementById("stampDateInput").value = date;
+  document.getElementById("stampNoteInput").value = data ? (data.note || "") : "";
+
+  const entry = wodEntry(date);
+  const ta = document.getElementById("stampWodInput");
+  ta.value = (data && data.wod) ? data.wod : (entry.text || DEFAULT_WOD);
+
+  selectedType = (data && data.type) ? data.type : (entry.type || "CrossFit");
   document.querySelectorAll(".chip[data-type]").forEach(c => {
     c.classList.toggle("active", c.dataset.type === selectedType);
   });
+  setWodHint(date, !!(data && data.wod));
   document.getElementById("deleteStampBtn").style.display = data ? "inline-flex" : "none";
   document.getElementById("stampModal").classList.add("open");
+}
+
+function setWodHint(date, fromStamp) {
+  const hint = document.getElementById("wodHint");
+  if (fromStamp) hint.textContent = "이 기록에 저장된 WOD예요. 고쳐도 돼요.";
+  else if (wodEntry(date).text) hint.textContent = "wod.json에서 불러온 WOD예요. 고쳐도 돼요.";
+  else hint.textContent = "예시 문구예요. 그날 WOD로 바꿔 주세요.";
 }
 
 document.querySelectorAll(".chip[data-type]").forEach(c => {
@@ -471,13 +613,29 @@ document.querySelectorAll(".chip[data-type]").forEach(c => {
     document.querySelectorAll(".chip[data-type]").forEach(x => x.classList.toggle("active", x === c));
   };
 });
+document.getElementById("stampWodInput").addEventListener("input", () => { wodEdited = true; });
+document.getElementById("stampDateInput").addEventListener("change", () => {
+  if (wodEdited) return;
+  const date = document.getElementById("stampDateInput").value || todayStr();
+  const entry = wodEntry(date);
+  document.getElementById("stampWodInput").value = entry.text || DEFAULT_WOD;
+  if (entry.type) {
+    selectedType = entry.type;
+    document.querySelectorAll(".chip[data-type]").forEach(c => {
+      c.classList.toggle("active", c.dataset.type === selectedType);
+    });
+  }
+  setWodHint(date, false);
+});
 document.getElementById("closeStampBtn").onclick = () => document.getElementById("stampModal").classList.remove("open");
 document.getElementById("saveStampBtn").onclick = () => {
   const payload = {
     type: selectedType,
     date: document.getElementById("stampDateInput").value || todayStr(),
+    wod: document.getElementById("stampWodInput").value.trim(),
     note: document.getElementById("stampNoteInput").value.trim() || "오늘도 한 칸 채웠다!"
   };
+  if (payload.wod.length > 400) payload.wod = payload.wod.slice(0, 400);
   localStorage.setItem("tdg_stamp_" + activeIdx, JSON.stringify(payload));
   document.getElementById("stampModal").classList.remove("open");
   renderAll();
@@ -497,9 +655,9 @@ document.getElementById("openProfileBtn").onclick = () => {
 };
 document.getElementById("closeProfBtn").onclick = () => document.getElementById("profileModal").classList.remove("open");
 document.getElementById("saveProfBtn").onclick = () => {
-  localStorage.setItem("tdg_rookie_name", document.getElementById("profName").value.trim() || "루키 챌린저");
-  localStorage.setItem("tdg_rookie_routine", document.getElementById("profRoutine").value.trim() || "월·수·금 저녁 8시 출석");
-  localStorage.setItem("tdg_rookie_goal", document.getElementById("profGoal").value.trim() || "아프지 않고 12회 완주하기");
+  localStorage.setItem("tdg_rookie_name", document.getElementById("profName").value.trim() || "루키");
+  localStorage.setItem("tdg_rookie_routine", document.getElementById("profRoutine").value.trim() || "월·수·금 저녁 8시");
+  localStorage.setItem("tdg_rookie_goal", document.getElementById("profGoal").value.trim() || "아프지 않고 12 WOD 완주");
   document.getElementById("profileModal").classList.remove("open");
   renderAll();
 };
@@ -520,7 +678,65 @@ document.getElementById("clearPhotoBtn").onclick = () => {
   document.getElementById("photoInput").value = "";
   renderAll();
 };
+document.getElementById("editWodBtn").onclick = () => openStampModal(cardDay);
 
+/* ---------- canvas helpers ---------- */
+function drawSpaced(ctx, text, cx, y, spacing) {
+  const chars = Array.from(text);
+  let total = 0;
+  chars.forEach(ch => { total += ctx.measureText(ch).width + spacing; });
+  total -= spacing;
+  let x = cx - total / 2;
+  chars.forEach(ch => {
+    const w = ctx.measureText(ch).width;
+    ctx.fillText(ch, x + w / 2, y);
+    x += w + spacing;
+  });
+}
+
+function wrapText(ctx, text, maxWidth) {
+  const out = [];
+  String(text).split(/\n+/).forEach(para => {
+    const words = para.split(/\s+/).filter(Boolean);
+    if (!words.length) return;
+    let line = "";
+    words.forEach(w => {
+      const test = line ? line + " " + w : w;
+      if (ctx.measureText(test).width <= maxWidth) { line = test; return; }
+      if (line) { out.push(line); line = ""; }
+      if (ctx.measureText(w).width <= maxWidth) { line = w; return; }
+      let buf = "";
+      Array.from(w).forEach(ch => {
+        if (ctx.measureText(buf + ch).width <= maxWidth) buf += ch;
+        else { if (buf) out.push(buf); buf = ch; }
+      });
+      line = buf;
+    });
+    if (line) out.push(line);
+  });
+  return out.length ? out : [""];
+}
+
+function fitWod(ctx, text, maxWidth, maxHeight) {
+  const sizes = [52, 48, 44, 40, 36, 32, 28];
+  for (const size of sizes) {
+    const lh = Math.round(size * 1.55);
+    ctx.font = `300 ${size}px ${SANS}`;
+    const lines = wrapText(ctx, text, maxWidth);
+    if (lines.length * lh <= maxHeight) return { lines, size, lh };
+  }
+  const size = 28, lh = Math.round(size * 1.55);
+  ctx.font = `300 ${size}px ${SANS}`;
+  let lines = wrapText(ctx, text, maxWidth);
+  const maxLines = Math.max(1, Math.floor(maxHeight / lh));
+  if (lines.length > maxLines) {
+    lines = lines.slice(0, maxLines);
+    lines[lines.length - 1] = lines[lines.length - 1].replace(/\s+$/, "") + " …";
+  }
+  return { lines, size, lh };
+}
+
+/* ---------- the 4:5 card ---------- */
 function drawShareCard(dayIdx, totalDone) {
   const canvas = document.getElementById("shareCanvas");
   const ctx = canvas.getContext("2d");
@@ -528,82 +744,140 @@ function drawShareCard(dayIdx, totalDone) {
   const stamp = getStamp(dayIdx);
   const prof = getProfile();
 
-  document.getElementById("cardDayLabel").textContent = `WOD ${String(dayIdx).padStart(2, "0")}`;
+  const cardDate = stamp && stamp.date ? stamp.date : todayStr();
+  const entry = wodEntry(cardDate);
+  const cardType = (stamp && stamp.type) ? stamp.type : (entry.type || "CrossFit");
+  const wodText = ((stamp && stamp.wod) ? stamp.wod : (entry.text || DEFAULT_WOD)).trim() || DEFAULT_WOD;
+  const num = Math.max(totalDone || 1, 1);
 
-  if (bgImage) {
+  document.getElementById("cardDayLabel").textContent = `WOD ${String(num).padStart(2, "0")} / 12`;
+
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.clearRect(0, 0, W, H);
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.letterSpacing = "0px";
+
+  const onPhoto = !!bgImage && bgImage.complete && bgImage.naturalWidth > 0;
+
+  if (onPhoto) {
     const scale = Math.max(W / bgImage.width, H / bgImage.height);
     const dw = bgImage.width * scale, dh = bgImage.height * scale;
-    ctx.drawImage(bgImage, (W - dw)/2, (H - dh)/2, dw, dh);
-    const grad = ctx.createLinearGradient(0, 0, 0, H);
-    grad.addColorStop(0, "rgba(15, 22, 38, 0.42)");
-    grad.addColorStop(0.45, "rgba(15, 22, 38, 0.15)");
-    grad.addColorStop(1, "rgba(10, 168, 224, 0.88)");
-    ctx.fillStyle = grad;
+    ctx.drawImage(bgImage, (W - dw) / 2, (H - dh) / 2, dw, dh);
+    const g = ctx.createLinearGradient(0, 0, 0, H);
+    g.addColorStop(0, "rgba(10,16,28,0.58)");
+    g.addColorStop(0.5, "rgba(10,16,28,0.32)");
+    g.addColorStop(1, "rgba(6,140,192,0.92)");
+    ctx.fillStyle = g;
     ctx.fillRect(0, 0, W, H);
   } else {
     ctx.fillStyle = "#FFFFFF";
     ctx.fillRect(0, 0, W, H);
-    const grad = ctx.createLinearGradient(0, H * 0.48, 0, H);
-    grad.addColorStop(0, "rgba(10, 189, 244, 0)");
-    grad.addColorStop(1, "rgba(10, 189, 244, 0.92)");
-    ctx.fillStyle = grad;
-    ctx.fillRect(0, H * 0.48, W, H * 0.52);
+    const g = ctx.createLinearGradient(0, H * 0.52, 0, H);
+    g.addColorStop(0, "rgba(10,189,244,0)");
+    g.addColorStop(0.5, "rgba(10,189,244,0.34)");
+    g.addColorStop(1, "rgba(5,136,182,0.94)");
+    ctx.fillStyle = g;
+    ctx.fillRect(0, H * 0.52, W, H * 0.48);
   }
 
-  const primary = bgImage ? "#FFFFFF" : "#089FD1";
-  const ink = bgImage ? "#FFFFFF" : "#141C2E";
-  const sub = bgImage ? "rgba(255,255,255,0.84)" : "#5F6C80";
+  const primary = onPhoto ? "rgba(255,255,255,0.95)" : "#089FD1";
+  const ink = onPhoto ? "#FFFFFF" : "#141C2E";
+  const sub = onPhoto ? "rgba(255,255,255,0.80)" : "#5F6C80";
+  const white = "rgba(255,255,255,0.97)";
 
-  ctx.textAlign = "center";
+  if (onPhoto) {
+    ctx.shadowColor = "rgba(6,20,34,0.45)";
+    ctx.shadowBlur = 18;
+  }
+
+  /* 1. 상단 워드마크 */
   ctx.fillStyle = primary;
-  ctx.font = "700 28px 'Barlow Condensed', sans-serif";
-  ctx.fillText("TDG  STARTER  CLUB", W/2, 140);
+  ctx.font = `700 25px ${COND}`;
+  drawSpaced(ctx, "TDG STARTER CLUB", W / 2, 116, 7);
 
-  ctx.fillStyle = primary;
-  ctx.font = "800 132px 'Barlow Condensed', sans-serif";
-  ctx.fillText(`WOD ${String(totalDone || 1).padStart(2, "0")} / 12`, W/2, 560);
+  /* 2. WOD 넘버 (작게) */
+  ctx.font = `700 54px ${COND}`;
+  drawSpaced(ctx, `WOD ${String(num).padStart(2, "0")} / 12`, W / 2, 198, 2);
 
+  ctx.strokeStyle = onPhoto ? "rgba(255,255,255,0.45)" : "rgba(8,159,209,0.35)";
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(W / 2 - 34, 240);
+  ctx.lineTo(W / 2 + 34, 240);
+  ctx.stroke();
+
+  /* 3. 그날의 WOD — 얇은 글씨 */
+  const regionTop = 300;
+  const regionBottom = H - 330;
+  const maxBodyH = 470;
+  const fitted = fitWod(ctx, wodText, 860, maxBodyH);
+  const bodyH = fitted.lines.length * fitted.lh;
+  const gapNote = 56, noteH = 34, gapDots = 60, dotsH = 18;
+  const totalH = bodyH + gapNote + noteH + gapDots + dotsH;
+  let y = regionTop + Math.max(0, (regionBottom - regionTop - totalH) / 2);
+
+  ctx.font = `300 ${fitted.size}px ${SANS}`;
   ctx.fillStyle = ink;
-  ctx.font = "700 34px 'Pretendard', sans-serif";
-  const workoutLabel = stamp ? `${stamp.type}  ·  ${stamp.date.replace(/-/g, ".")}` : `CrossFit  ·  ${todayStr().replace(/-/g, ".")}`;
-  ctx.fillText(workoutLabel, W/2, 645);
+  // letter-spacing 없는 환경에서는 자연 간격
+  fitted.lines.forEach((line, i) => {
+    ctx.fillText(line, W / 2, y + fitted.lh * (i + 0.5));
+  });
 
+  /* 4. 한마디 */
+  const noteY = y + bodyH + gapNote + noteH / 2;
   ctx.fillStyle = sub;
-  ctx.font = "500 30px 'Pretendard', sans-serif";
-  const noteText = stamp ? `"${stamp.note}"` : `"${prof.routine} 시작!"`;
-  ctx.fillText(noteText, W/2, 725);
+  ctx.font = `300 30px ${SANS}`;
+  const noteText = stamp ? `“${stamp.note || "오늘도 한 칸"}”` : `“${prof.routine} 시작”`;
+  ctx.fillText(noteText, W / 2, noteY, 900);
 
-  // Mini 12-dot progress row
-  const dotGap = 44, startX = W/2 - ((TOTAL - 1) * dotGap) / 2;
+  /* 5. 12개 도트 */
+  const dotsY = noteY + noteH / 2 + gapDots + dotsH / 2;
+  const dotGap = 40;
+  const startX = W / 2 - ((TOTAL - 1) * dotGap) / 2;
+  ctx.shadowColor = "transparent";
+  ctx.shadowBlur = 0;
   for (let i = 1; i <= TOTAL; i++) {
     ctx.beginPath();
-    ctx.arc(startX + (i - 1) * dotGap, 820, 9, 0, Math.PI * 2);
+    ctx.arc(startX + (i - 1) * dotGap, dotsY, 7, 0, Math.PI * 2);
     if (getStamp(i)) {
-      ctx.fillStyle = primary;
+      ctx.fillStyle = onPhoto ? white : "#089FD1";
       ctx.fill();
     } else {
-      ctx.strokeStyle = bgImage ? "rgba(255,255,255,0.45)" : "rgba(20,28,46,0.2)";
-      ctx.lineWidth = 3;
+      ctx.strokeStyle = onPhoto ? "rgba(255,255,255,0.5)" : "rgba(20,28,46,0.18)";
+      ctx.lineWidth = 2.5;
       ctx.stroke();
     }
   }
 
-  // Bottom: TDG logo mark + CrossFit & HYROX
+  /* 6. 하단: 수업 · 날짜 → 로고 → CrossFit & HYROX */
+  ctx.shadowColor = "rgba(3,58,84,0.3)";
+  ctx.shadowBlur = 10;
+  ctx.fillStyle = white;
+  ctx.font = `600 29px ${SANS}`;
+  ctx.fillText(`${cardType}  ·  ${cardDate.replace(/-/g, ".")}`, W / 2, H - 262);
+
+  ctx.shadowColor = "transparent";
+  ctx.shadowBlur = 0;
   if (logoImg.complete && logoImg.naturalWidth > 0) {
-    const lh = 48;
+    const lh = 46;
     const lw = logoImg.naturalWidth * (lh / logoImg.naturalHeight);
-    ctx.drawImage(logoImg, (W - lw) / 2, H - 174, lw, lh);
+    ctx.drawImage(logoImg, (W - lw) / 2, H - 200, lw, lh);
   }
-  ctx.fillStyle = "#FFFFFF";
-  ctx.font = "600 24px 'Barlow Condensed', 'Pretendard', sans-serif";
-  ctx.fillText("CrossFit & HYROX", W/2, H - 92);
+  ctx.fillStyle = white;
+  ctx.font = `600 23px ${COND}`;
+  drawSpaced(ctx, "CrossFit & HYROX", W / 2, H - 106, 2.5);
 
   const dl = document.getElementById("downloadBtn");
   dl.href = canvas.toDataURL("image/png");
-  dl.download = `tdg_starter_wod${String(totalDone || 1).padStart(2, "0")}.png`;
+  dl.download = `tdg_starter_wod${String(num).padStart(2, "0")}.png`;
 }
 
 renderAll();
+loadWodData();
+if (document.fonts && document.fonts.ready) {
+  document.fonts.ready.then(() => renderAll());
+}
 </script>
 </body>
 </html>

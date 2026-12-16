@@ -1,0 +1,22 @@
+{
+  "2026-12-16": {
+    "type": "CrossFit",
+    "title": "20:00 AMRAP",
+    "movements": [
+      "Row 250m",
+      "8 Dumbbell Thruster",
+      "10 Box Jump 20″",
+      "6 Ring Row"
+    ]
+  },
+  "2026-12-17": {
+    "type": "HYROX Prep",
+    "title": "5 Rounds",
+    "movements": [
+      "Run 400m",
+      "Sled Push 20m",
+      "12 Burpee Broad Jump",
+      "Rest 60s"
+    ]
+  }
+}
