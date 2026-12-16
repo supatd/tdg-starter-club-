@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-<title>TDG STARTER CLUB</title>
+<title>THE FIRST 12</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
   :root {
@@ -372,10 +372,10 @@
 <div class="wrap">
   <div class="hero">
     <div class="hero-top">
-      <span>TDG STARTER CLUB</span>
+      <span>CrossFit Teddy Gym</span>
       <span class="hero-date" id="heroDate">2026.12.16</span>
     </div>
-    <h1 class="hero-title">Foundation 12</h1>
+    <h1 class="hero-title">THE FIRST 12</h1>
     <p class="hero-sub">첫 12 WOD · 기본 동작을 한 번씩 다루는 12번의 수업</p>
     <div class="hero-pledge">
       <span id="heroPerson">루키 · 월·수·금 저녁 8시</span>
@@ -409,7 +409,7 @@
       <label class="btn btn-soft" for="photoInput">📷 내 사진 배경 얹기</label>
       <input type="file" id="photoInput" accept="image/*">
       <button class="btn btn-soft" id="clearPhotoBtn">기본 블루 배경</button>
-      <a class="btn btn-primary" id="downloadBtn" download="tdg_rookie_card.png" href="#">인증 카드 저장 · 공유하기</a>
+      <a class="btn btn-primary" id="downloadBtn" download="the_first_12_card.png" href="#">인증 카드 저장 · 공유하기</a>
     </div>
     <button class="link-btn" id="editWodBtn">그날의 WOD 고치기</button>
   </div>
@@ -802,8 +802,8 @@ function drawShareCard(dayIdx, totalDone) {
 
   /* 1. 상단 워드마크 */
   ctx.fillStyle = primary;
-  ctx.font = `700 25px ${COND}`;
-  drawSpaced(ctx, "TDG STARTER CLUB", W / 2, 116, 7);
+  ctx.font = `700 28px ${COND}`;
+  drawSpaced(ctx, "THE FIRST 12", W / 2, 116, 7);
 
   /* 2. WOD 넘버 (작게) */
   ctx.font = `700 48px ${COND}`;
@@ -883,7 +883,7 @@ function drawShareCard(dayIdx, totalDone) {
 
   const dl = document.getElementById("downloadBtn");
   dl.href = canvas.toDataURL("image/png");
-  dl.download = `tdg_starter_wod${String(num).padStart(2, "0")}.png`;
+  dl.download = `the_first_12_wod${String(num).padStart(2, "0")}.png`;
 }
 
 renderAll();
