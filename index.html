@@ -770,8 +770,8 @@ function drawShareCard(dayIdx, totalDone) {
     const dw = bgImage.width * scale, dh = bgImage.height * scale;
     ctx.drawImage(bgImage, (W - dw) / 2, (H - dh) / 2, dw, dh);
     const g = ctx.createLinearGradient(0, 0, 0, H);
-    g.addColorStop(0, "rgba(10,16,28,0.58)");
-    g.addColorStop(0.5, "rgba(10,16,28,0.32)");
+    g.addColorStop(0, "rgba(8,14,26,0.62)");
+    g.addColorStop(0.45, "rgba(8,14,26,0.44)");
     g.addColorStop(1, "rgba(6,140,192,0.92)");
     ctx.fillStyle = g;
     ctx.fillRect(0, 0, W, H);
