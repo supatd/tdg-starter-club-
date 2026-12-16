@@ -1,22 +1,21 @@
 {
-  "2026-12-16": {
-    "type": "CrossFit",
-    "title": "20:00 AMRAP",
+  "2026-12-15": {
+    "type": "HYROX Prep",
+    "title": "A. 10-8-6-4-2 Bench Press",
     "movements": [
-      "Row 250m",
-      "8 Dumbbell Thruster",
-      "10 Box Jump 20″",
-      "6 Ring Row"
+      "B. 4R (40s On / 20s Off)",
+      "Plate Reverse Lunges · Ring Push ups",
+      "Lateral Box Jump Overs · Cal Row"
     ]
   },
-  "2026-12-17": {
-    "type": "HYROX Prep",
-    "title": "5 Rounds",
+  "2026-12-16": {
+    "type": "CrossFit",
+    "title": "A. 1RM Weighted Pull up",
     "movements": [
-      "Run 400m",
-      "Sled Push 20m",
-      "12 Burpee Broad Jump",
-      "Rest 60s"
+      "B. AMRAP 12",
+      "40 Double Unders",
+      "10 Deadlifts (185/115)",
+      "40sec Handstand Hold"
     ]
   }
 }

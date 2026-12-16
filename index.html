@@ -472,11 +472,12 @@
 
 <script>
 const TOTAL = 12;
-const DEFAULT_WOD = "25:00 AMRAP\nRow 500m\nBox Jump 20″\nSit-up 15";
-/* 웹(wod.json)을 못 불러오는 환경(오프라인·미니앱)에서 쓰는 기본값. 웹에서는 wod.json이 덮어씁니다. */
+/* 테디짐 네이버 카페 Daily WOD(2026-12-15 TDG 261215 · 2026-12-16 TDG 261216)에서 읽은 실제 WOD */
+const DEFAULT_WOD = "A. 1RM Weighted Pull up\nB. AMRAP 12\n40 Double Unders\n10 Deadlifts (185/115)\n40sec Handstand Hold";
+/* 웹을 못 불러오는 환경(오프라인·미니앱)에서 쓰는 기본값. 웹에서는 wod.json이 덮어씁니다. */
 const SEED_WOD = {
-  "2026-12-16": { type: "CrossFit", text: "20:00 AMRAP\nRow 250m\n8 Dumbbell Thruster\n10 Box Jump 20″\n6 Ring Row" },
-  "2026-12-17": { type: "HYROX Prep", text: "5 Rounds\nRun 400m\nSled Push 20m\n12 Burpee Broad Jump\nRest 60s" }
+  "2026-12-15": { type: "HYROX Prep", text: "A. 10-8-6-4-2 Bench Press\nB. 4R (40s On / 20s Off)\nPlate Reverse Lunges · Ring Push ups\nLateral Box Jump Overs · Cal Row" },
+  "2026-12-16": { type: "CrossFit", text: "A. 1RM Weighted Pull up\nB. AMRAP 12\n40 Double Unders\n10 Deadlifts (185/115)\n40sec Handstand Hold" }
 };
 const SANS = "'Pretendard', 'Pretendard Variable', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif";
 const COND = "'Barlow Condensed', 'Pretendard', -apple-system, sans-serif";
