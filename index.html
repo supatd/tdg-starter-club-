@@ -752,7 +752,11 @@ function drawShareCard(dayIdx, totalDone) {
   const cardDate = stamp && stamp.date ? stamp.date : todayStr();
   const entry = wodEntry(cardDate);
   const cardType = (stamp && stamp.type) ? stamp.type : (entry.type || "CrossFit");
-  const wodText = ((stamp && stamp.wod) ? stamp.wod : (entry.text || DEFAULT_WOD)).trim() || DEFAULT_WOD;
+  const storedWod = (stamp && stamp.wod ? stamp.wod : "").trim();
+  const dataWod = (entry.text || "").trim();
+  // 기록은 있는데 WOD가 비어 있으면 지어내지 않고 적어 달라는 안내
+  const wodMissing = !storedWod && !dataWod && !!stamp;
+  const wodText = storedWod || dataWod || (wodMissing ? "그날의 WOD를 적어 주세요" : DEFAULT_WOD);
   const num = Math.max(totalDone || 1, 1);
 
   document.getElementById("cardDayLabel").textContent = `WOD ${String(num).padStart(2, "0")} / 12`;
@@ -816,15 +820,17 @@ function drawShareCard(dayIdx, totalDone) {
   const regionTop = 300;
   const regionBottom = H - 320;
   const maxBodyH = 460;
-  const fitted = fitWod(ctx, wodText, 840, maxBodyH);
+  const fitted = wodMissing
+    ? { lines: [wodText], size: 30, lh: 46 }
+    : fitWod(ctx, wodText, 840, maxBodyH);
   const bodyH = fitted.lines.length * fitted.lh;
   const gapNote = 56, noteH = 34, gapDots = 60, dotsH = 18;
   const totalH = bodyH + gapNote + noteH + gapDots + dotsH;
   let y = regionTop + Math.max(0, (regionBottom - regionTop - totalH) / 2);
 
   ctx.font = `300 ${fitted.size}px ${SANS}`;
-  ctx.letterSpacing = "0.5px";
-  ctx.fillStyle = ink;
+  ctx.letterSpacing = wodMissing ? "1px" : "0.5px";
+  ctx.fillStyle = wodMissing ? sub : ink;
   fitted.lines.forEach((line, i) => {
     ctx.fillText(line, W / 2, y + fitted.lh * (i + 0.5));
   });
