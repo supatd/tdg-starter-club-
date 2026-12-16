@@ -473,10 +473,15 @@
 <script>
 const TOTAL = 12;
 const DEFAULT_WOD = "25:00 AMRAP\nRow 500m\nBox Jump 20″\nSit-up 15";
+/* 웹(wod.json)을 못 불러오는 환경(오프라인·미니앱)에서 쓰는 기본값. 웹에서는 wod.json이 덮어씁니다. */
+const SEED_WOD = {
+  "2026-12-16": { type: "CrossFit", text: "20:00 AMRAP\nRow 250m\n8 Dumbbell Thruster\n10 Box Jump 20″\n6 Ring Row" },
+  "2026-12-17": { type: "HYROX Prep", text: "5 Rounds\nRun 400m\nSled Push 20m\n12 Burpee Broad Jump\nRest 60s" }
+};
 const SANS = "'Pretendard', 'Pretendard Variable', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif";
 const COND = "'Barlow Condensed', 'Pretendard', -apple-system, sans-serif";
 
-let WOD_DATA = {};          // "YYYY-MM-DD" -> { text, type }
+let WOD_DATA = Object.assign({}, SEED_WOD);   // "YYYY-MM-DD" -> { text, type }
 let activeIdx = 1;
 let selectedType = "CrossFit";
 let bgImage = null;
@@ -718,7 +723,7 @@ function wrapText(ctx, text, maxWidth) {
 }
 
 function fitWod(ctx, text, maxWidth, maxHeight) {
-  const sizes = [52, 48, 44, 40, 36, 32, 28];
+  const sizes = [46, 43, 40, 37, 34, 31, 28];
   for (const size of sizes) {
     const lh = Math.round(size * 1.55);
     ctx.font = `300 ${size}px ${SANS}`;
@@ -797,32 +802,34 @@ function drawShareCard(dayIdx, totalDone) {
   drawSpaced(ctx, "TDG STARTER CLUB", W / 2, 116, 7);
 
   /* 2. WOD 넘버 (작게) */
-  ctx.font = `700 54px ${COND}`;
-  drawSpaced(ctx, `WOD ${String(num).padStart(2, "0")} / 12`, W / 2, 198, 2);
+  ctx.font = `700 48px ${COND}`;
+  drawSpaced(ctx, `WOD ${String(num).padStart(2, "0")} / 12`, W / 2, 196, 2.5);
 
-  ctx.strokeStyle = onPhoto ? "rgba(255,255,255,0.45)" : "rgba(8,159,209,0.35)";
+  ctx.strokeStyle = onPhoto ? "rgba(255,255,255,0.45)" : "rgba(8,159,209,0.32)";
   ctx.lineWidth = 2;
   ctx.beginPath();
-  ctx.moveTo(W / 2 - 34, 240);
-  ctx.lineTo(W / 2 + 34, 240);
+  ctx.moveTo(W / 2 - 28, 234);
+  ctx.lineTo(W / 2 + 28, 234);
   ctx.stroke();
 
   /* 3. 그날의 WOD — 얇은 글씨 */
   const regionTop = 300;
-  const regionBottom = H - 330;
-  const maxBodyH = 470;
-  const fitted = fitWod(ctx, wodText, 860, maxBodyH);
+  const regionBottom = H - 320;
+  const maxBodyH = 460;
+  const fitted = fitWod(ctx, wodText, 840, maxBodyH);
   const bodyH = fitted.lines.length * fitted.lh;
   const gapNote = 56, noteH = 34, gapDots = 60, dotsH = 18;
   const totalH = bodyH + gapNote + noteH + gapDots + dotsH;
   let y = regionTop + Math.max(0, (regionBottom - regionTop - totalH) / 2);
 
   ctx.font = `300 ${fitted.size}px ${SANS}`;
+  ctx.letterSpacing = "0.5px";
   ctx.fillStyle = ink;
-  // letter-spacing 없는 환경에서는 자연 간격
   fitted.lines.forEach((line, i) => {
     ctx.fillText(line, W / 2, y + fitted.lh * (i + 0.5));
   });
+
+  ctx.letterSpacing = "0px";
 
   /* 4. 한마디 */
   const noteY = y + bodyH + gapNote + noteH / 2;
