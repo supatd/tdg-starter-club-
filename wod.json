@@ -17,5 +17,14 @@
       "10 Deadlifts (185/115)",
       "40sec Handstand Hold"
     ]
+  },
+  "2026-12-17": {
+    "type": "HYROX Prep",
+    "title": "RACE DAY · Event 1. GRIP & GRIND",
+    "movements": [
+      "Partner For Time (Cap 20:00)",
+      "1000m Ski · 400m Farmers Carry",
+      "100 Wallball Shots"
+    ]
   }
 }
