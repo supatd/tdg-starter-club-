@@ -57,5 +57,14 @@
       "Max Unbroken Bench Press",
       "(Rx 75/50% · Scale 50/40% BW)"
     ]
+  },
+  "2026-12-22": {
+    "type": "HYROX Prep",
+    "title": "On the 2:00 x 5 Rounds",
+    "movements": [
+      "A: 10 Strict Pull ups · Rem. WBS (14/10)",
+      "B: 100m Farmer's Carry (22.5/15) · Rem. DB DL",
+      "C: 30 Sit ups · Rem. Cal Bike"
+    ]
   }
 }
