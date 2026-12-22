@@ -66,5 +66,17 @@
       "B: 100m Farmer's Carry (22.5/15) · Rem. DB DL",
       "C: 30 Sit ups · Rem. Cal Bike"
     ]
+  },
+  "2026-12-23": {
+    "type": "CrossFit",
+    "title": "For Time · 12 Rounds",
+    "movements": [
+      "1 Wall Walk · 2 Candlesticks",
+      "3 Burpees · 4 Push ups",
+      "5 Walking Lunges · 6 Air Squats",
+      "7 Sit ups · 8 Jumping Squats",
+      "9 Jumping Lunges · 10 Broad Jumps",
+      "11 HSPU · 12 Single Leg Squats"
+    ]
   }
 }
