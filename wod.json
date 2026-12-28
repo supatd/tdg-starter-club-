@@ -101,5 +101,16 @@
       "Min 2: 0:45 Max Burpees",
       "Min 3: 6 Deadlifts @75% of 1RM"
     ]
+  },
+  "2026-12-29": {
+    "type": "HYROX Prep",
+    "title": "A. 4sets · 5 Strict Press",
+    "movements": [
+      "A. Every 2:30 × 4 Sets: 5 Strict Press @70–75%",
+      "B. 2:00 × 7 Rounds (Rest 1:00)",
+      "10/8 Cal Ski · 10 Goblet Reverse Lunges (KB)",
+      "10 Box Jumps (#4/#3)",
+      "*Pick up where you left off."
+    ]
   }
 }
