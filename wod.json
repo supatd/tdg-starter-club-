@@ -121,5 +121,13 @@
       "Goal: Complete 100 Thrusters",
       "*Masters: 95/65"
     ]
+  },
+  "2026-12-31": {
+    "type": "HYROX Prep",
+    "title": "SECRET WOD",
+    "movements": [
+      "2026 Last WOD",
+      "SHOW UP TO FIND OUT."
+    ]
   }
 }
