@@ -129,5 +129,17 @@
       "2026 Last WOD",
       "SHOW UP TO FIND OUT."
     ]
+  },
+  "2027-01-02": {
+    "type": "CrossFit",
+    "title": "09:00 / 10:40 · E4MOM × 3R Each Station",
+    "movements": [
+      "09:00 A. 4sets: 6 Back Reverse Lunge (ea) @50% 1RM",
+      "10:40 A. 4sets: 6 Front Rack Drop Lunge (ea) @50% 1RM",
+      "B. E4MOM × 3R Each Station (Alt A→B→C · Rest 2m)",
+      "A) 2R: 10 Dual DB Bench Press · 8/10 TTB or PU · 7-9/8-10 Cal Bike",
+      "B) 2R: 7-9/8-10 Cal Row/Ski · 10 WBS (20/14) · 8 AKBS (24/16)",
+      "C) Row 400/350m"
+    ]
   }
 }
